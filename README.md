@@ -7,7 +7,8 @@
 **Course:** MA Internet Equalities  
 **Unit:** Critical Coding Practices (IU000287)  
 **University:** University of the Arts London  
-**Live Website:** [Link to be added]
+**Live Website:** https://yoyooooo77.github.io/who-gets-seen/prototype/
+**GitHub Repository:** https://github.com/Yoyooooo77/who-gets-seen
 
 ---
 
