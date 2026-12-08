@@ -13,6 +13,7 @@
     ],
     "art": 0
   },
+
   {
     "id": 2,
     "artist": "Milo Chen",
@@ -27,6 +28,7 @@
     ],
     "art": 1
   },
+
   {
     "id": 3,
     "artist": "Salma Noor",
@@ -41,6 +43,7 @@
     ],
     "art": 2
   },
+
   {
     "id": 4,
     "artist": "Ivo Reed",
@@ -55,6 +58,7 @@
     ],
     "art": 3
   },
+
   {
     "id": 5,
     "artist": "Nia Sol",
@@ -69,6 +73,7 @@
     ],
     "art": 4
   },
+
   {
     "id": 6,
     "artist": "Tariq Moss",
@@ -83,6 +88,7 @@
     ],
     "art": 5
   },
+
   {
     "id": 7,
     "artist": "Mara Lin",
@@ -97,6 +103,7 @@
     ],
     "art": 6
   },
+
   {
     "id": 8,
     "artist": "Elio Sen",
@@ -111,6 +118,7 @@
     ],
     "art": 7
   },
+
   {
     "id": 9,
     "artist": "Juno Park",
@@ -125,6 +133,7 @@
     ],
     "art": 8
   },
+
   {
     "id": 10,
     "artist": "Rae Idris",
@@ -139,6 +148,7 @@
     ],
     "art": 9
   },
+
   {
     "id": 11,
     "artist": "Noa Kass",
@@ -153,6 +163,7 @@
     ],
     "art": 10
   },
+  
   {
     "id": 12,
     "artist": "Uma Lin",

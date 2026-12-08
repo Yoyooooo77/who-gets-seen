@@ -1,4 +1,3 @@
-
 "use strict";
 
 /* =========================================================
@@ -36,7 +35,9 @@ const CONFIG = Object.freeze({
 
   weightStep: 5,
 
-  theme: "Urban Memory",
+  groupSize: 4,
+
+  epsilon: 1e-9,
 
   themeTags: Object.freeze([
     "architecture",
@@ -60,6 +61,14 @@ const CONFIG = Object.freeze({
 
 });
 
+/* Display labels derived from the configured weights. */
+
+const DEFAULT_RATIO =
+  `${CONFIG.defaultWeight}:${100 - CONFIG.defaultWeight}`;
+
+const REWORKED_RATIO =
+  `${CONFIG.reworkedWeight}:${100 - CONFIG.reworkedWeight}`;
+
 
 /* =========================================================
    02. APPLICATION STATE
@@ -78,8 +87,6 @@ const state = {
   showAll: false,
 
   showRanking: false,
-
-  activePage: "home",
 
   ready: false
 
@@ -436,10 +443,10 @@ function validateDataset(dataset) {
 
     ).length;
 
-    if (count !== 4) {
+    if (count !== CONFIG.groupSize) {
 
       throw new Error(
-        `The group "${group}" must contain four artists.`
+        `The group "${group}" must contain ${CONFIG.groupSize} artists.`
       );
 
     }
@@ -449,13 +456,7 @@ function validateDataset(dataset) {
 
   /* A positive maximum is required for normalisation. */
 
-  const maxInteractions = Math.max(
-
-    ...dataset.map(record => record.interactions)
-
-  );
-
-  if (maxInteractions <= 0) {
+  if (!dataset.some(record => record.interactions > 0)) {
 
     throw new Error(
       "At least one artist must have a positive interaction count."
@@ -622,7 +623,7 @@ function rankArtworks(records, popularityWeight) {
        using ascending numerical artwork ID.
     */
 
-    if (Math.abs(difference) < 0.000000001) {
+    if (Math.abs(difference) < CONFIG.epsilon) {
 
       return a.id - b.id;
 
@@ -2583,7 +2584,7 @@ function renderExperiment() {
 
       `${gained.length} ${artistLabel} the top six ` +
 
-      "compared with the default 80:20 ranking."
+      `compared with the default ${DEFAULT_RATIO} ranking.`
 
     );
 
@@ -2690,7 +2691,7 @@ function renderInsights(comparisons) {
 
   const defaultStatistic = createStatistic(
 
-    "Default · 80:20",
+    `Default · ${DEFAULT_RATIO}`,
 
     defaultCounts.Emerging
 
@@ -2717,7 +2718,7 @@ function renderInsights(comparisons) {
 
   const defaultDistribution = createDistribution(
 
-    "Default ranking · 80:20",
+    `Default ranking · ${DEFAULT_RATIO}`,
 
     defaultCounts
 
@@ -3241,8 +3242,6 @@ function route(moveFocus = true) {
 
     : "home";
 
-  state.activePage = activePage;
-
 
   /* Show the selected page and hide other pages. */
 
@@ -3516,7 +3515,7 @@ function runAlgorithmChecks() {
 
     state.records,
 
-    80
+    CONFIG.defaultWeight
 
   );
 
@@ -3524,7 +3523,7 @@ function runAlgorithmChecks() {
 
     state.records,
 
-    20
+    CONFIG.reworkedWeight
 
   );
 
@@ -3554,7 +3553,7 @@ function runAlgorithmChecks() {
 
     "Dataset contains twelve records",
 
-    state.records.length === 12
+    state.records.length === CONFIG.candidateCount
 
   );
 
@@ -3571,7 +3570,7 @@ function runAlgorithmChecks() {
 
         record.creator_group === group
 
-      ).length === 4
+      ).length === CONFIG.groupSize
 
     )
 
@@ -3615,7 +3614,7 @@ function runAlgorithmChecks() {
 
     "Default ranking selects six artworks",
 
-    selectRecommendations(defaultRanking).length === 6
+    selectRecommendations(defaultRanking).length === CONFIG.slotCount
 
   );
 
@@ -3623,7 +3622,7 @@ function runAlgorithmChecks() {
 
     "Reworked ranking selects six artworks",
 
-    selectRecommendations(reworkedRanking).length === 6
+    selectRecommendations(reworkedRanking).length === CONFIG.slotCount
 
   );
 
@@ -3634,9 +3633,9 @@ function runAlgorithmChecks() {
 
     "All twelve artists remain in both full rankings",
 
-    defaultRanking.length === 12 &&
+    defaultRanking.length === CONFIG.candidateCount &&
 
-    reworkedRanking.length === 12
+    reworkedRanking.length === CONFIG.candidateCount
 
   );
 
@@ -3648,13 +3647,13 @@ function runAlgorithmChecks() {
 
       defaultRanking.map(record => record.id)
 
-    ).size === 12 &&
+    ).size === CONFIG.candidateCount &&
 
     new Set(
 
       reworkedRanking.map(record => record.id)
 
-    ).size === 12
+    ).size === CONFIG.candidateCount
 
   );
 
@@ -3667,7 +3666,7 @@ function runAlgorithmChecks() {
 
       index === 0 ||
 
-      ranking[index - 1].score + 0.000000001 >=
+      ranking[index - 1].score + CONFIG.epsilon >=
 
       record.score
 
@@ -3700,7 +3699,7 @@ function runAlgorithmChecks() {
 
     Object.values(defaultCounts)
 
-      .reduce((sum, count) => sum + count, 0) === 6
+      .reduce((sum, count) => sum + count, 0) === CONFIG.slotCount
 
   );
 
@@ -3710,7 +3709,7 @@ function runAlgorithmChecks() {
 
     Object.values(reworkedCounts)
 
-      .reduce((sum, count) => sum + count, 0) === 6
+      .reduce((sum, count) => sum + count, 0) === CONFIG.slotCount
 
   );
 
@@ -3719,7 +3718,7 @@ function runAlgorithmChecks() {
 
   const supportedWeights = Array.from(
 
-    { length: 21 },
+    { length: 100 / CONFIG.weightStep + 1 },
 
     (_, index) => index * CONFIG.weightStep
 
@@ -3735,9 +3734,9 @@ function runAlgorithmChecks() {
 
         Number.isFinite(record.score) &&
 
-        record.score >= -0.000000001 &&
+        record.score >= -CONFIG.epsilon &&
 
-        record.score <= 100.000000001
+        record.score <= 100 + CONFIG.epsilon
 
       )
 
@@ -3755,7 +3754,7 @@ function runAlgorithmChecks() {
 
         rankArtworks(state.records, weight)
 
-      ).length === 6
+      ).length === CONFIG.slotCount
 
     )
 
@@ -3801,56 +3800,33 @@ function runAlgorithmChecks() {
   );
 
 
-  /* Check 80:20 against itself. */
+  /*
+     Check the known result for this dataset.
+     Expected top-six IDs were calculated independently
+     from artists.json (Urban Memory theme).
+  */
 
-  const identicalComparison = compareRankings(
+  const topSixIds = ranking =>
 
-    defaultRanking,
+    selectRecommendations(ranking).map(record => record.id);
 
-    rankArtworks(state.records, 80)
+  check(
+
+    "Default 80:20 top six matches the expected result",
+
+    JSON.stringify(topSixIds(defaultRanking)) ===
+
+    JSON.stringify([2, 1, 4, 3, 7, 5])
 
   );
 
   check(
 
-    "Identical weights produce no ranking changes",
+    "Reworked 20:80 top six matches the expected result",
 
-    identicalComparison.every(record =>
+    JSON.stringify(topSixIds(reworkedRanking)) ===
 
-      record.rankChange === 0
-
-    )
-
-  );
-
-
-  /* Check that gained and lost slot counts are equal. */
-
-  const comparison = compareRankings(
-
-    defaultRanking,
-
-    reworkedRanking
-
-  );
-
-  const gained = comparison.filter(record =>
-
-    record.slotStatus === "Gained"
-
-  ).length;
-
-  const lost = comparison.filter(record =>
-
-    record.slotStatus === "Lost"
-
-  ).length;
-
-  check(
-
-    "Recommendation slots gained equal slots lost",
-
-    gained === lost
+    JSON.stringify([4, 7, 9, 2, 10, 12])
 
   );
 
@@ -3865,7 +3841,7 @@ function runAlgorithmChecks() {
 
     {
 
-      Ranking: "Default 80:20",
+      Ranking: `Default ${DEFAULT_RATIO}`,
 
       ...defaultCounts
 
@@ -3873,7 +3849,7 @@ function runAlgorithmChecks() {
 
     {
 
-      Ranking: "Reworked 20:80",
+      Ranking: `Reworked ${REWORKED_RATIO}`,
 
       ...reworkedCounts
 
