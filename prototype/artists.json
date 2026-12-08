@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "artist": "Ada Vale",
+    "title": "Estate at Noon",
+    "creator_group": "Established",
+    "interactions": 980,
+    "impressions": 9600,
+    "tags": [
+      "architecture",
+      "light",
+      "portrait"
+    ],
+    "art": 0
+  },
+  {
+    "id": 2,
+    "artist": "Milo Chen",
+    "title": "Corner Archive",
+    "creator_group": "Established",
+    "interactions": 910,
+    "impressions": 8700,
+    "tags": [
+      "archive",
+      "street",
+      "collage"
+    ],
+    "art": 1
+  },
+  {
+    "id": 3,
+    "artist": "Salma Noor",
+    "title": "Signal Room",
+    "creator_group": "Established",
+    "interactions": 840,
+    "impressions": 8100,
+    "tags": [
+      "sound",
+      "portrait",
+      "colour"
+    ],
+    "art": 2
+  },
+  {
+    "id": 4,
+    "artist": "Ivo Reed",
+    "title": "Wall Index",
+    "creator_group": "Established",
+    "interactions": 790,
+    "impressions": 7600,
+    "tags": [
+      "architecture",
+      "archive",
+      "street"
+    ],
+    "art": 3
+  },
+  {
+    "id": 5,
+    "artist": "Nia Sol",
+    "title": "Night Window",
+    "creator_group": "Developing",
+    "interactions": 710,
+    "impressions": 6500,
+    "tags": [
+      "architecture",
+      "light",
+      "portrait"
+    ],
+    "art": 4
+  },
+  {
+    "id": 6,
+    "artist": "Tariq Moss",
+    "title": "Transit Echo",
+    "creator_group": "Developing",
+    "interactions": 640,
+    "impressions": 5900,
+    "tags": [
+      "street",
+      "sound",
+      "movement"
+    ],
+    "art": 5
+  },
+  {
+    "id": 7,
+    "artist": "Mara Lin",
+    "title": "Index of Doors",
+    "creator_group": "Developing",
+    "interactions": 570,
+    "impressions": 5000,
+    "tags": [
+      "architecture",
+      "archive",
+      "street"
+    ],
+    "art": 6
+  },
+  {
+    "id": 8,
+    "artist": "Elio Sen",
+    "title": "Soft Grid",
+    "creator_group": "Developing",
+    "interactions": 490,
+    "impressions": 3800,
+    "tags": [
+      "light",
+      "pattern",
+      "colour"
+    ],
+    "art": 7
+  },
+  {
+    "id": 9,
+    "artist": "Juno Park",
+    "title": "Address Unknown",
+    "creator_group": "Emerging",
+    "interactions": 430,
+    "impressions": 2700,
+    "tags": [
+      "architecture",
+      "archive",
+      "street"
+    ],
+    "art": 8
+  },
+  {
+    "id": 10,
+    "artist": "Rae Idris",
+    "title": "Pavement Notes",
+    "creator_group": "Emerging",
+    "interactions": 360,
+    "impressions": 2100,
+    "tags": [
+      "archive",
+      "street",
+      "collage"
+    ],
+    "art": 9
+  },
+  {
+    "id": 11,
+    "artist": "Noa Kass",
+    "title": "Lumen Study",
+    "creator_group": "Emerging",
+    "interactions": 300,
+    "impressions": 1500,
+    "tags": [
+      "light",
+      "portrait",
+      "colour"
+    ],
+    "art": 10
+  },
+  {
+    "id": 12,
+    "artist": "Uma Lin",
+    "title": "Borrowed Walls",
+    "creator_group": "Emerging",
+    "interactions": 220,
+    "impressions": 950,
+    "tags": [
+      "architecture",
+      "street",
+      "sound"
+    ],
+    "art": 11
+  }
+]
